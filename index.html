@@ -480,15 +480,18 @@
     .photo-filter-bar { margin: 38px auto 46px; }
 
     .art-grid {
-      column-count: 4;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
       column-gap: 22px;
+      row-gap: 32px;
     }
-    .art-grid.is-single { column-count: 1; max-width: 620px; margin-left: auto; margin-right: auto; }
-    .art-grid.is-pair { column-count: 2; max-width: 840px; margin-left: auto; margin-right: auto; }
+    .art-grid.is-single { grid-template-columns: minmax(0, 620px); justify-content: center; }
+    .art-grid.is-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 840px; margin-left: auto; margin-right: auto; }
 
     .art-card {
       width: 100%;
-      margin: 0 0 32px;
+      margin: 0;
       break-inside: avoid;
       -webkit-column-break-inside: avoid;
     }
@@ -612,12 +615,15 @@
     .text-link .arrow { font-size: 13px; line-height: 1; letter-spacing: 0; }
 
     .photo-grid {
-      column-count: 4;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
       column-gap: 22px;
+      row-gap: 30px;
     }
     .photo-card {
       width: 100%;
-      margin: 0 0 30px;
+      margin: 0;
       break-inside: avoid;
       -webkit-column-break-inside: avoid;
     }
@@ -1188,8 +1194,6 @@
 
     /* Wide screens: four compact columns, tighter card rhythm */
     @media (min-width: 1024px) {
-      .art-card { margin-bottom: 30px; }
-      .photo-card { margin-bottom: 26px; }
       .art-info { margin-top: 12px; gap: 10px; }
       .art-title { font-size: 19px; }
       .photo-title { font-size: 16.5px; }
@@ -1204,9 +1208,9 @@
       .desktop-nav { gap: 24px; }
       .container { padding: 0 32px; }
       .hero-meta { left: 32px; right: 32px; }
-      .art-grid, .photo-grid { column-gap: 20px; }
-      .art-grid.is-single { column-count: 1; max-width: 600px; }
-      .art-grid.is-pair { column-count: 2; max-width: 800px; }
+      .art-grid, .photo-grid { column-gap: 20px; row-gap: 28px; }
+      .art-grid.is-single { grid-template-columns: minmax(0, 600px); }
+      .art-grid.is-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 800px; }
       .about-grid { gap: 48px; }
       .footer-grid { gap: 48px; }
       .footer-details { grid-template-columns: 1fr 1fr; }
@@ -1215,10 +1219,8 @@
 
     /* Tablet: three photo columns, two painting columns */
     @media (max-width: 1023px) {
-      .art-grid { column-count: 2; }
-      .photo-grid { column-count: 3; }
-      .art-card { margin-bottom: 34px; }
-      .photo-card { margin-bottom: 30px; }
+      .art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (max-width: 760px) {
@@ -1265,9 +1267,9 @@
       .photo-filter-bar { margin: 28px auto 34px; }
       .photo-desc { font-size: 12px; }
 
-      .art-grid, .photo-grid { column-count: 1; column-gap: 0; }
-      .art-grid.is-single, .art-grid.is-pair { column-count: 1; max-width: none; }
-      .art-card, .photo-card { margin-bottom: 38px; }
+      .art-grid, .photo-grid { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 38px; }
+      .art-grid.is-single, .art-grid.is-pair { grid-template-columns: minmax(0, 1fr); max-width: none; }
+      .art-card, .photo-card { margin-bottom: 0; }
       .art-title, .photo-title { font-size: 20px; }
       .art-medium { max-width: 46%; font-size: 9.5px; }
 
