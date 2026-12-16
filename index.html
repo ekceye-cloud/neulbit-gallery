@@ -480,15 +480,15 @@
     .photo-filter-bar { margin: 38px auto 46px; }
 
     .art-grid {
-      column-count: 3;
-      column-gap: 28px;
+      column-count: 4;
+      column-gap: 22px;
     }
     .art-grid.is-single { column-count: 1; max-width: 620px; margin-left: auto; margin-right: auto; }
     .art-grid.is-pair { column-count: 2; max-width: 840px; margin-left: auto; margin-right: auto; }
 
     .art-card {
       width: 100%;
-      margin: 0 0 50px;
+      margin: 0 0 32px;
       break-inside: avoid;
       -webkit-column-break-inside: avoid;
     }
@@ -612,12 +612,12 @@
     .text-link .arrow { font-size: 13px; line-height: 1; letter-spacing: 0; }
 
     .photo-grid {
-      column-count: 3;
-      column-gap: 28px;
+      column-count: 4;
+      column-gap: 22px;
     }
     .photo-card {
       width: 100%;
-      margin: 0 0 46px;
+      margin: 0 0 30px;
       break-inside: avoid;
       -webkit-column-break-inside: avoid;
     }
@@ -692,6 +692,54 @@
       padding-top: 9px;
       border-top: 1px solid #e0d9ce;
       letter-spacing: .12em;
+    }
+
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      margin: 4px 0 0;
+      padding: 0;
+    }
+    .pager-btn {
+      position: relative;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border: 0;
+      background: transparent;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: .12em;
+      line-height: 1;
+      color: var(--muted-2);
+      cursor: pointer;
+      transition: color .25s ease;
+    }
+    .pager-btn:hover:not(:disabled) { color: var(--ink); }
+    .pager-btn.is-active { color: var(--ink); }
+    .pager-btn.is-active::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 13px;
+      height: 1px;
+      background: var(--ink);
+      transform: translateX(-50%);
+    }
+    .pager-arrow { font-size: 15px; letter-spacing: 0; }
+    .pager-btn:disabled { opacity: .26; cursor: default; }
+    .pager-info {
+      margin: 0 6px 0 10px;
+      font-family: var(--sans);
+      font-size: 8.5px;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted-2);
     }
 
     .photo-footer {
@@ -1138,21 +1186,39 @@
     .lb-next { right: 24px; }
     .lb-nav svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.2; }
 
+    /* Wide screens: four compact columns, tighter card rhythm */
+    @media (min-width: 1024px) {
+      .art-card { margin-bottom: 30px; }
+      .photo-card { margin-bottom: 26px; }
+      .art-info { margin-top: 12px; gap: 10px; }
+      .art-title { font-size: 19px; }
+      .photo-title { font-size: 16.5px; }
+      .photo-info { margin-top: 11px; }
+      .photo-desc { font-size: 11.5px; line-height: 1.62; }
+      .photo-card .photo-meta { margin-top: 8px; padding-top: 7px; font-size: 8.5px; letter-spacing: .1em; }
+    }
+
     /* Responsive */
     @media (max-width: 1080px) {
       .header-inner { padding: 0 32px; }
       .desktop-nav { gap: 24px; }
       .container { padding: 0 32px; }
       .hero-meta { left: 32px; right: 32px; }
-      .art-grid, .photo-grid { column-gap: 22px; }
-      .art-grid { column-count: 2; }
-      .photo-grid { column-count: 2; }
+      .art-grid, .photo-grid { column-gap: 20px; }
       .art-grid.is-single { column-count: 1; max-width: 600px; }
       .art-grid.is-pair { column-count: 2; max-width: 800px; }
       .about-grid { gap: 48px; }
       .footer-grid { gap: 48px; }
       .footer-details { grid-template-columns: 1fr 1fr; }
       .footer-block:last-child { grid-column: 1 / -1; }
+    }
+
+    /* Tablet: three photo columns, two painting columns */
+    @media (max-width: 1023px) {
+      .art-grid { column-count: 2; }
+      .photo-grid { column-count: 3; }
+      .art-card { margin-bottom: 34px; }
+      .photo-card { margin-bottom: 30px; }
     }
 
     @media (max-width: 760px) {
@@ -1356,14 +1422,30 @@
         </header>
 
         <div class="filter-bar reveal" role="group" aria-label="Filter paintings by medium">
-          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All <span>21</span></button>
-          <button class="filter-btn" type="button" data-filter="oil" aria-pressed="false">Oil &amp; Impasto <span>08</span></button>
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All <span>19</span></button>
+          <button class="filter-btn" type="button" data-filter="oil" aria-pressed="false">Oil &amp; Impasto <span>07</span></button>
           <button class="filter-btn" type="button" data-filter="sketch" aria-pressed="false">Urban Sketch <span>05</span></button>
           <button class="filter-btn" type="button" data-filter="drawing" aria-pressed="false">Pen &amp; Drawing <span>05</span></button>
-          <button class="filter-btn" type="button" data-filter="pastel" aria-pressed="false">Pastel &amp; Color <span>03</span></button>
+          <button class="filter-btn" type="button" data-filter="pastel" aria-pressed="false">Pastel &amp; Color <span>02</span></button>
         </div>
 
         <div class="art-grid" id="artGrid">
+          <article class="art-card reveal" data-category="oil">
+            <button class="art-open" type="button" aria-label="View Bouquet in Yellow in full screen"
+                    data-title="Bouquet in Yellow" data-category-label="Oil &amp; Impasto" data-medium="Oil on canvas, 2025"
+                    data-src="images/painting-bouquet-2025.webp"
+                    data-alt="Thick purple and white flowers rise from a violet pot against a sunlit yellow wall above an orange floor, signed Kangrio 25.">
+              <img src="images/painting-bouquet-2025.webp" alt="Thick purple and white flowers rise from a violet pot against a sunlit yellow wall above an orange floor, signed Kangrio 25." width="1180" height="1452" loading="lazy" decoding="async">
+            </button>
+            <div class="art-info">
+              <div>
+                <h3 class="art-title">Bouquet in Yellow</h3>
+                <p class="art-meta">Oil &amp; Impasto</p>
+              </div>
+              <p class="art-medium">Oil on canvas, 2025</p>
+            </div>
+          </article>
+
           <article class="art-card reveal" data-category="oil">
             <button class="art-open" type="button" aria-label="View Floral Impasto in full screen"
                     data-title="Floral Impasto" data-category-label="Oil &amp; Impasto" data-medium="Oil on canvas"
@@ -1444,22 +1526,6 @@
             </div>
           </article>
 
-          <article class="art-card reveal" data-category="oil">
-            <button class="art-open" type="button" aria-label="View Bouquet in Yellow in full screen"
-                    data-title="Bouquet in Yellow" data-category-label="Oil &amp; Impasto" data-medium="Oil on canvas, 2025"
-                    data-src="images/painting-bouquet-2025.webp"
-                    data-alt="Thick purple and white flowers rise from a violet pot against a sunlit yellow wall above an orange floor, signed Kangrio 25.">
-              <img src="images/painting-bouquet-2025.webp" alt="Thick purple and white flowers rise from a violet pot against a sunlit yellow wall above an orange floor, signed Kangrio 25." width="1180" height="1452" loading="lazy" decoding="async">
-            </button>
-            <div class="art-info">
-              <div>
-                <h3 class="art-title">Bouquet in Yellow</h3>
-                <p class="art-meta">Oil &amp; Impasto</p>
-              </div>
-              <p class="art-medium">Oil on canvas, 2025</p>
-            </div>
-          </article>
-
           <article class="art-card reveal" data-category="sketch">
             <button class="art-open" type="button" aria-label="View Reserve Roastery in full screen"
                     data-title="Reserve Roastery" data-category-label="Urban Sketch" data-medium="Pen and ink on paper, 2024"
@@ -1473,22 +1539,6 @@
                 <p class="art-meta">Urban Sketch</p>
               </div>
               <p class="art-medium">Pen and ink on paper, 2024</p>
-            </div>
-          </article>
-
-          <article class="art-card reveal" data-category="pastel">
-            <button class="art-open" type="button" aria-label="View Pink Mountain in full screen"
-                    data-title="Pink Mountain" data-category-label="Pastel &amp; Color" data-medium="Color drawing on paper"
-                    data-src="images/painting-pink-mountain.webp"
-                    data-alt="Color drawing of pink hills, white clouds, small houses and a yellow sun beneath a blue sky.">
-              <img src="images/painting-pink-mountain.webp" alt="Color drawing of pink hills, white clouds, small houses and a yellow sun beneath a blue sky." width="919" height="652" loading="lazy" decoding="async">
-            </button>
-            <div class="art-info">
-              <div>
-                <h3 class="art-title">Pink Mountain</h3>
-                <p class="art-meta">Pastel &amp; Color</p>
-              </div>
-              <p class="art-medium">Color drawing on paper</p>
             </div>
           </article>
 
@@ -1588,22 +1638,6 @@
             </div>
           </article>
 
-          <article class="art-card reveal" data-category="oil">
-            <button class="art-open" type="button" aria-label="View Garden in Bloom in full screen"
-                    data-title="Garden in Bloom" data-category-label="Oil &amp; Impasto" data-medium="Oil on canvas"
-                    data-src="images/painting-garden-in-bloom.webp"
-                    data-alt="Textured oil painting of pink and pale blue flowers rising from a green garden.">
-              <img src="images/painting-garden-in-bloom.webp" alt="Textured oil painting of pink and pale blue flowers rising from a green garden." width="767" height="575" loading="lazy" decoding="async">
-            </button>
-            <div class="art-info">
-              <div>
-                <h3 class="art-title">Garden in Bloom</h3>
-                <p class="art-meta">Oil &amp; Impasto</p>
-              </div>
-              <p class="art-medium">Oil on canvas</p>
-            </div>
-          </article>
-
           <article class="art-card reveal" data-category="drawing">
             <button class="art-open" type="button" aria-label="View Tower Study in full screen"
                     data-title="Tower Study" data-category-label="Pen &amp; Drawing" data-medium="Pen and ink on paper"
@@ -1700,6 +1734,8 @@
             </div>
           </article>
         </div>
+
+        <nav class="pager" id="artPager" aria-label="Painting pages" hidden></nav>
       </div>
     </section>
 
@@ -1719,10 +1755,10 @@
         </div>
 
         <div class="filter-bar photo-filter-bar reveal" role="group" aria-label="Filter photographs by camera">
-          <button class="photo-filter-btn is-active" type="button" data-photo-filter="all" aria-pressed="true">All <span>38</span></button>
-          <button class="photo-filter-btn" type="button" data-photo-filter="leica" aria-pressed="false">Leica M10 / M-P <span>08</span></button>
+          <button class="photo-filter-btn is-active" type="button" data-photo-filter="leica" aria-pressed="true">Leica M10 / M-P <span>08</span></button>
           <button class="photo-filter-btn" type="button" data-photo-filter="canon" aria-pressed="false">Canon 5D / Mark III <span>24</span></button>
           <button class="photo-filter-btn" type="button" data-photo-filter="iphone" aria-pressed="false">iPhone 14 Pro <span>06</span></button>
+          <button class="photo-filter-btn" type="button" data-photo-filter="all" aria-pressed="false">All <span>38</span></button>
         </div>
 
         <div class="photo-grid" id="photoGrid">
@@ -1758,22 +1794,6 @@
             </div>
           </article>
 
-          <article class="photo-card reveal" data-camera="iphone">
-            <button class="photo-open" type="button" aria-label="View Water Street in full screen"
-                    data-title="Water Street" data-category-label="Photography · 물거리" data-medium=""
-                    data-desc="A narrow Venetian canal slips between weathered ochre facades, small boats moored along the green water."
-                    data-exif="Camera::iPhone 14 Pro Max|Lens::Dual wide camera 6.86mm f/1.78|Focal length::6.86mm (48mm equiv.)|Aperture::f/1.78|Shutter::1/1250s|ISO::ISO 80|Date::2023.02.02"
-                    data-src="images/photo-water-street.webp"
-                    data-alt="Water Street — A narrow Venetian canal slips between weathered ochre facades, small boats moored along the green water.">
-              <img src="images/photo-water-street.webp" alt="Water Street — A narrow Venetian canal slips between weathered ochre facades, small boats moored along the green water." width="1200" height="1600" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">Water Street</h3>
-              <p class="photo-desc">A narrow Venetian canal slips between weathered ochre facades, small boats moored along the green water.</p>
-              <p class="photo-meta">물거리 · iPhone 14 Pro Max · Dual wide camera 6.86mm f/1.78 · 48mm equiv. · f/1.78 · 1/1250s · ISO 80</p>
-            </div>
-          </article>
-
           <article class="photo-card reveal" data-camera="leica">
             <button class="photo-open" type="button" aria-label="View Courage in full screen"
                     data-title="Courage" data-category-label="Photography · 용기" data-medium=""
@@ -1787,22 +1807,6 @@
               <h3 class="photo-title">Courage</h3>
               <p class="photo-desc">A lone figure stands at the full-height glass wall of a high tower, looking out over the city and its long road far below.</p>
               <p class="photo-meta">용기 · Leica M (Typ 240) · Noctilux-M 1:1.2/50 · 50mm · 1/3000s · ISO 200</p>
-            </div>
-          </article>
-
-          <article class="photo-card reveal" data-camera="canon">
-            <button class="photo-open" type="button" aria-label="View Tulip Field in full screen"
-                    data-title="Tulip Field" data-category-label="Photography" data-medium=""
-                    data-desc="A field of red and pink tulips opens toward soft focus, petals bright in the April sun."
-                    data-exif="Camera::Canon EOS 5D|Focal length::68mm|Aperture::f/2.8|Shutter::1/640s|ISO::ISO 50|Date::2008.04.20"
-                    data-src="images/photo-tulip-field.webp"
-                    data-alt="Tulip Field — A field of red and pink tulips opens toward soft focus, petals bright in the April sun.">
-              <img src="images/photo-tulip-field.webp" alt="Tulip Field — A field of red and pink tulips opens toward soft focus, petals bright in the April sun." width="1600" height="1067" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">Tulip Field</h3>
-              <p class="photo-desc">A field of red and pink tulips opens toward soft focus, petals bright in the April sun.</p>
-              <p class="photo-meta">Canon EOS 5D · 68mm · f/2.8 · 1/640s · ISO 50</p>
             </div>
           </article>
 
@@ -1822,38 +1826,6 @@
             </div>
           </article>
 
-          <article class="photo-card reveal" data-camera="iphone">
-            <button class="photo-open" type="button" aria-label="View From the Center in full screen"
-                    data-title="From the Center" data-category-label="Photography" data-medium=""
-                    data-desc="Standing at the centre of the tower&#x27;s base, golden ironwork spirals up into a clear blue sky."
-                    data-exif="Camera::iPhone 14 Pro Max|Lens::Triple camera 6.86mm f/1.78|Focal length::6.86mm (24mm equiv.)|Aperture::f/1.78|Shutter::1/2000s|ISO::ISO 80|Date::2023.01.21"
-                    data-src="images/photo-from-the-center.webp"
-                    data-alt="From the Center — Standing at the centre of the tower&#x27;s base, golden ironwork spirals up into a clear blue sky.">
-              <img src="images/photo-from-the-center.webp" alt="From the Center — Standing at the centre of the tower&#x27;s base, golden ironwork spirals up into a clear blue sky." width="1200" height="1600" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">From the Center</h3>
-              <p class="photo-desc">Standing at the centre of the tower&#x27;s base, golden ironwork spirals up into a clear blue sky.</p>
-              <p class="photo-meta">iPhone 14 Pro Max · Triple camera 6.86mm f/1.78 · 24mm equiv. · f/1.78 · 1/2000s · ISO 80</p>
-            </div>
-          </article>
-
-          <article class="photo-card reveal" data-camera="canon">
-            <button class="photo-open" type="button" aria-label="View Golden Bokeh in full screen"
-                    data-title="Golden Bokeh" data-category-label="Photography" data-medium=""
-                    data-desc="Out-of-focus lights scatter into dozens of warm discs, a soft constellation against the dark."
-                    data-exif="Camera::Canon EOS 5D|Focal length::50mm|Aperture::f/1.2|Shutter::1/1250s|ISO::ISO 1600|Date::2008.12.23"
-                    data-src="images/photo-golden-bokeh.webp"
-                    data-alt="Golden Bokeh — Out-of-focus lights scatter into dozens of warm discs, a soft constellation against the dark.">
-              <img src="images/photo-golden-bokeh.webp" alt="Golden Bokeh — Out-of-focus lights scatter into dozens of warm discs, a soft constellation against the dark." width="1600" height="1067" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">Golden Bokeh</h3>
-              <p class="photo-desc">Out-of-focus lights scatter into dozens of warm discs, a soft constellation against the dark.</p>
-              <p class="photo-meta">Canon EOS 5D · 50mm · f/1.2 · 1/1250s · ISO 1600</p>
-            </div>
-          </article>
-
           <article class="photo-card reveal" data-camera="leica">
             <button class="photo-open" type="button" aria-label="View Averted in full screen"
                     data-title="Averted" data-category-label="Photography · 외면" data-medium=""
@@ -1867,38 +1839,6 @@
               <h3 class="photo-title">Averted</h3>
               <p class="photo-desc">Long skirts sweep through the foreground while a lone man walks away into the pale street.</p>
               <p class="photo-meta">외면 · Leica M (Typ 240) · 1/2000s · ISO 800</p>
-            </div>
-          </article>
-
-          <article class="photo-card reveal" data-camera="iphone">
-            <button class="photo-open" type="button" aria-label="View Louvre Ceiling in full screen"
-                    data-title="Louvre Ceiling" data-category-label="Photography · 루브르 박물관" data-medium=""
-                    data-desc="Looking straight up into a gilded museum ceiling, where frames and figures spiral toward a central painting."
-                    data-exif="Camera::iPhone 14 Pro Max|Lens::Triple camera 6.86mm f/1.78|Focal length::6.86mm (24mm equiv.)|Aperture::f/1.78|Shutter::1/30s|ISO::ISO 640|Date::2023.01.18"
-                    data-src="images/photo-louvre-ceiling.webp"
-                    data-alt="Louvre Ceiling — Looking straight up into a gilded museum ceiling, where frames and figures spiral toward a central painting.">
-              <img src="images/photo-louvre-ceiling.webp" alt="Louvre Ceiling — Looking straight up into a gilded museum ceiling, where frames and figures spiral toward a central painting." width="1200" height="1600" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">Louvre Ceiling</h3>
-              <p class="photo-desc">Looking straight up into a gilded museum ceiling, where frames and figures spiral toward a central painting.</p>
-              <p class="photo-meta">루브르 박물관 · iPhone 14 Pro Max · Triple camera 6.86mm f/1.78 · 24mm equiv. · f/1.78 · 1/30s · ISO 640</p>
-            </div>
-          </article>
-
-          <article class="photo-card reveal" data-camera="canon">
-            <button class="photo-open" type="button" aria-label="View LINE in full screen"
-                    data-title="LINE" data-category-label="Photography" data-medium=""
-                    data-desc="Vertical timber slats recede in sharp perspective, a single pink sign breaking the grey facade."
-                    data-exif="Camera::Canon EOS 5D Mark III|Lens::EF50mm f/1.2L USM|Focal length::50mm|Aperture::f/1.2|Shutter::1/2000s|ISO::ISO 160|Date::2012.07.29"
-                    data-src="images/photo-line-sign.webp"
-                    data-alt="LINE — Vertical timber slats recede in sharp perspective, a single pink sign breaking the grey facade.">
-              <img src="images/photo-line-sign.webp" alt="LINE — Vertical timber slats recede in sharp perspective, a single pink sign breaking the grey facade." width="1600" height="1067" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">LINE</h3>
-              <p class="photo-desc">Vertical timber slats recede in sharp perspective, a single pink sign breaking the grey facade.</p>
-              <p class="photo-meta">Canon EOS 5D Mark III · EF50mm f/1.2L USM · 50mm · f/1.2 · 1/2000s · ISO 160</p>
             </div>
           </article>
 
@@ -1918,54 +1858,6 @@
             </div>
           </article>
 
-          <article class="photo-card reveal" data-camera="canon">
-            <button class="photo-open" type="button" aria-label="View Lone Tree in full screen"
-                    data-title="Lone Tree" data-category-label="Photography" data-medium=""
-                    data-desc="A single bare tree stands on a white hillside, fine branches spread against the pale winter sky."
-                    data-exif="Camera::Canon EOS 5D|Focal length::85mm|Aperture::f/5.6|Shutter::1/1000s|ISO::ISO 100|Date::2008.02.24"
-                    data-src="images/photo-lone-tree.webp"
-                    data-alt="Lone Tree — A single bare tree stands on a white hillside, fine branches spread against the pale winter sky.">
-              <img src="images/photo-lone-tree.webp" alt="Lone Tree — A single bare tree stands on a white hillside, fine branches spread against the pale winter sky." width="1067" height="1600" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">Lone Tree</h3>
-              <p class="photo-desc">A single bare tree stands on a white hillside, fine branches spread against the pale winter sky.</p>
-              <p class="photo-meta">Canon EOS 5D · 85mm · f/5.6 · 1/1000s · ISO 100</p>
-            </div>
-          </article>
-
-          <article class="photo-card reveal" data-camera="iphone">
-            <button class="photo-open" type="button" aria-label="View Lattice in full screen"
-                    data-title="Lattice" data-category-label="Photography · 복잡구조" data-medium=""
-                    data-desc="The iron web of the Eiffel Tower fills the frame: rivets, girders and crossing lines in black and white."
-                    data-exif="Camera::iPhone 14 Pro Max|Lens::Triple camera 6.86mm f/1.78|Focal length::6.86mm (24mm equiv.)|Aperture::f/1.78|Shutter::1/7500s|ISO::ISO 80|Date::2023.01.21"
-                    data-src="images/photo-lattice.webp"
-                    data-alt="Lattice — The iron web of the Eiffel Tower fills the frame: rivets, girders and crossing lines in black and white.">
-              <img src="images/photo-lattice.webp" alt="Lattice — The iron web of the Eiffel Tower fills the frame: rivets, girders and crossing lines in black and white." width="1200" height="1600" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">Lattice</h3>
-              <p class="photo-desc">The iron web of the Eiffel Tower fills the frame: rivets, girders and crossing lines in black and white.</p>
-              <p class="photo-meta">복잡구조 · iPhone 14 Pro Max · Triple camera 6.86mm f/1.78 · 24mm equiv. · f/1.78 · 1/7500s · ISO 80</p>
-            </div>
-          </article>
-
-          <article class="photo-card reveal" data-camera="canon">
-            <button class="photo-open" type="button" aria-label="View Night Path in full screen"
-                    data-title="Night Path" data-category-label="Photography" data-medium=""
-                    data-desc="A park path glows beneath a streetlamp at night, its pools of light falling on an empty bench and pink azaleas."
-                    data-exif="Camera::Canon EOS 5D|Focal length::50mm|Aperture::f/1.2|Shutter::1/80s|ISO::ISO 1600|Date::2009.04.19"
-                    data-src="images/photo-night-path.webp"
-                    data-alt="Night Path — A park path glows beneath a streetlamp at night, its pools of light falling on an empty bench and pink azaleas.">
-              <img src="images/photo-night-path.webp" alt="Night Path — A park path glows beneath a streetlamp at night, its pools of light falling on an empty bench and pink azaleas." width="1600" height="1067" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">Night Path</h3>
-              <p class="photo-desc">A park path glows beneath a streetlamp at night, its pools of light falling on an empty bench and pink azaleas.</p>
-              <p class="photo-meta">Canon EOS 5D · 50mm · f/1.2 · 1/80s · ISO 1600</p>
-            </div>
-          </article>
-
           <article class="photo-card reveal" data-camera="leica">
             <button class="photo-open" type="button" aria-label="View Portrait Rights in full screen"
                     data-title="Portrait Rights" data-category-label="Photography · 초상권" data-medium=""
@@ -1982,19 +1874,99 @@
             </div>
           </article>
 
-          <article class="photo-card reveal" data-camera="iphone">
-            <button class="photo-open" type="button" aria-label="View Eiffel from Afar in full screen"
-                    data-title="Eiffel from Afar" data-category-label="Photography · 에펠 멀리" data-medium=""
-                    data-desc="The Eiffel Tower rises small and pale beyond a sea of Paris rooftops under low winter cloud."
-                    data-exif="Camera::iPhone 14 Pro Max|Lens::Triple camera 9mm f/2.8|Focal length::9mm (239mm equiv.)|Aperture::f/2.8|Shutter::1/700s|ISO::ISO 32|Date::2023.01.15"
-                    data-src="images/photo-eiffel-from-afar.webp"
-                    data-alt="Eiffel from Afar — The Eiffel Tower rises small and pale beyond a sea of Paris rooftops under low winter cloud.">
-              <img src="images/photo-eiffel-from-afar.webp" alt="Eiffel from Afar — The Eiffel Tower rises small and pale beyond a sea of Paris rooftops under low winter cloud." width="1600" height="1200" loading="lazy" decoding="async">
+          <article class="photo-card reveal" data-camera="leica">
+            <button class="photo-open" type="button" aria-label="View The Gaze in full screen"
+                    data-title="The Gaze" data-category-label="Photography" data-medium=""
+                    data-desc="In a quiet boutique, a large monochrome portrait watches over a rail of pale clothes."
+                    data-exif="Camera::Leica M10|Lens::Summilux-M 1:1.4/50 ASPH.|Focal length::50mm|Shutter::1/750s|ISO::ISO 1600|Date::2021.08.06"
+                    data-src="images/photo-the-gaze.webp"
+                    data-alt="The Gaze — In a quiet boutique, a large monochrome portrait watches over a rail of pale clothes.">
+              <img src="images/photo-the-gaze.webp" alt="The Gaze — In a quiet boutique, a large monochrome portrait watches over a rail of pale clothes." width="1067" height="1600" loading="lazy" decoding="async">
             </button>
             <div class="photo-info">
-              <h3 class="photo-title">Eiffel from Afar</h3>
-              <p class="photo-desc">The Eiffel Tower rises small and pale beyond a sea of Paris rooftops under low winter cloud.</p>
-              <p class="photo-meta">에펠 멀리 · iPhone 14 Pro Max · Triple camera 9mm f/2.8 · 239mm equiv. · f/2.8 · 1/700s · ISO 32</p>
+              <h3 class="photo-title">The Gaze</h3>
+              <p class="photo-desc">In a quiet boutique, a large monochrome portrait watches over a rail of pale clothes.</p>
+              <p class="photo-meta">Leica M10 · Summilux-M 1:1.4/50 ASPH. · 50mm · 1/750s · ISO 1600</p>
+            </div>
+          </article>
+
+          <article class="photo-card reveal" data-camera="canon">
+            <button class="photo-open" type="button" aria-label="View Tulip Field in full screen"
+                    data-title="Tulip Field" data-category-label="Photography" data-medium=""
+                    data-desc="A field of red and pink tulips opens toward soft focus, petals bright in the April sun."
+                    data-exif="Camera::Canon EOS 5D|Focal length::68mm|Aperture::f/2.8|Shutter::1/640s|ISO::ISO 50|Date::2008.04.20"
+                    data-src="images/photo-tulip-field.webp"
+                    data-alt="Tulip Field — A field of red and pink tulips opens toward soft focus, petals bright in the April sun.">
+              <img src="images/photo-tulip-field.webp" alt="Tulip Field — A field of red and pink tulips opens toward soft focus, petals bright in the April sun." width="1600" height="1067" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">Tulip Field</h3>
+              <p class="photo-desc">A field of red and pink tulips opens toward soft focus, petals bright in the April sun.</p>
+              <p class="photo-meta">Canon EOS 5D · 68mm · f/2.8 · 1/640s · ISO 50</p>
+            </div>
+          </article>
+
+          <article class="photo-card reveal" data-camera="canon">
+            <button class="photo-open" type="button" aria-label="View Golden Bokeh in full screen"
+                    data-title="Golden Bokeh" data-category-label="Photography" data-medium=""
+                    data-desc="Out-of-focus lights scatter into dozens of warm discs, a soft constellation against the dark."
+                    data-exif="Camera::Canon EOS 5D|Focal length::50mm|Aperture::f/1.2|Shutter::1/1250s|ISO::ISO 1600|Date::2008.12.23"
+                    data-src="images/photo-golden-bokeh.webp"
+                    data-alt="Golden Bokeh — Out-of-focus lights scatter into dozens of warm discs, a soft constellation against the dark.">
+              <img src="images/photo-golden-bokeh.webp" alt="Golden Bokeh — Out-of-focus lights scatter into dozens of warm discs, a soft constellation against the dark." width="1600" height="1067" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">Golden Bokeh</h3>
+              <p class="photo-desc">Out-of-focus lights scatter into dozens of warm discs, a soft constellation against the dark.</p>
+              <p class="photo-meta">Canon EOS 5D · 50mm · f/1.2 · 1/1250s · ISO 1600</p>
+            </div>
+          </article>
+
+          <article class="photo-card reveal" data-camera="canon">
+            <button class="photo-open" type="button" aria-label="View LINE in full screen"
+                    data-title="LINE" data-category-label="Photography" data-medium=""
+                    data-desc="Vertical timber slats recede in sharp perspective, a single pink sign breaking the grey facade."
+                    data-exif="Camera::Canon EOS 5D Mark III|Lens::EF50mm f/1.2L USM|Focal length::50mm|Aperture::f/1.2|Shutter::1/2000s|ISO::ISO 160|Date::2012.07.29"
+                    data-src="images/photo-line-sign.webp"
+                    data-alt="LINE — Vertical timber slats recede in sharp perspective, a single pink sign breaking the grey facade.">
+              <img src="images/photo-line-sign.webp" alt="LINE — Vertical timber slats recede in sharp perspective, a single pink sign breaking the grey facade." width="1600" height="1067" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">LINE</h3>
+              <p class="photo-desc">Vertical timber slats recede in sharp perspective, a single pink sign breaking the grey facade.</p>
+              <p class="photo-meta">Canon EOS 5D Mark III · EF50mm f/1.2L USM · 50mm · f/1.2 · 1/2000s · ISO 160</p>
+            </div>
+          </article>
+
+          <article class="photo-card reveal" data-camera="canon">
+            <button class="photo-open" type="button" aria-label="View Lone Tree in full screen"
+                    data-title="Lone Tree" data-category-label="Photography" data-medium=""
+                    data-desc="A single bare tree stands on a white hillside, fine branches spread against the pale winter sky."
+                    data-exif="Camera::Canon EOS 5D|Focal length::85mm|Aperture::f/5.6|Shutter::1/1000s|ISO::ISO 100|Date::2008.02.24"
+                    data-src="images/photo-lone-tree.webp"
+                    data-alt="Lone Tree — A single bare tree stands on a white hillside, fine branches spread against the pale winter sky.">
+              <img src="images/photo-lone-tree.webp" alt="Lone Tree — A single bare tree stands on a white hillside, fine branches spread against the pale winter sky." width="1067" height="1600" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">Lone Tree</h3>
+              <p class="photo-desc">A single bare tree stands on a white hillside, fine branches spread against the pale winter sky.</p>
+              <p class="photo-meta">Canon EOS 5D · 85mm · f/5.6 · 1/1000s · ISO 100</p>
+            </div>
+          </article>
+
+          <article class="photo-card reveal" data-camera="canon">
+            <button class="photo-open" type="button" aria-label="View Night Path in full screen"
+                    data-title="Night Path" data-category-label="Photography" data-medium=""
+                    data-desc="A park path glows beneath a streetlamp at night, its pools of light falling on an empty bench and pink azaleas."
+                    data-exif="Camera::Canon EOS 5D|Focal length::50mm|Aperture::f/1.2|Shutter::1/80s|ISO::ISO 1600|Date::2009.04.19"
+                    data-src="images/photo-night-path.webp"
+                    data-alt="Night Path — A park path glows beneath a streetlamp at night, its pools of light falling on an empty bench and pink azaleas.">
+              <img src="images/photo-night-path.webp" alt="Night Path — A park path glows beneath a streetlamp at night, its pools of light falling on an empty bench and pink azaleas." width="1600" height="1067" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">Night Path</h3>
+              <p class="photo-desc">A park path glows beneath a streetlamp at night, its pools of light falling on an empty bench and pink azaleas.</p>
+              <p class="photo-meta">Canon EOS 5D · 50mm · f/1.2 · 1/80s · ISO 1600</p>
             </div>
           </article>
 
@@ -2030,22 +2002,6 @@
             </div>
           </article>
 
-          <article class="photo-card reveal" data-camera="iphone">
-            <button class="photo-open" type="button" aria-label="View Winter Avenue, Paris in full screen"
-                    data-title="Winter Avenue, Paris" data-category-label="Photography" data-medium=""
-                    data-desc="A wet Paris street at dusk narrows toward the lit Eiffel Tower, framed by bare plane trees and streetlamps."
-                    data-exif="Camera::iPhone 14 Pro Max|Lens::Triple camera 6.86mm f/1.78|Focal length::6.86mm (24mm equiv.)|Aperture::f/1.78|Shutter::1/30s|ISO::ISO 800|Date::2023.02.06"
-                    data-src="images/photo-winter-avenue.webp"
-                    data-alt="Winter Avenue, Paris — A wet Paris street at dusk narrows toward the lit Eiffel Tower, framed by bare plane trees and streetlamps.">
-              <img src="images/photo-winter-avenue.webp" alt="Winter Avenue, Paris — A wet Paris street at dusk narrows toward the lit Eiffel Tower, framed by bare plane trees and streetlamps." width="1200" height="1600" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">Winter Avenue, Paris</h3>
-              <p class="photo-desc">A wet Paris street at dusk narrows toward the lit Eiffel Tower, framed by bare plane trees and streetlamps.</p>
-              <p class="photo-meta">iPhone 14 Pro Max · Triple camera 6.86mm f/1.78 · 24mm equiv. · f/1.78 · 1/30s · ISO 800</p>
-            </div>
-          </article>
-
           <article class="photo-card reveal" data-camera="canon">
             <button class="photo-open" type="button" aria-label="View Glass Geometry in full screen"
                     data-title="Glass Geometry" data-category-label="Photography" data-medium=""
@@ -2075,22 +2031,6 @@
               <h3 class="photo-title">2.2 m</h3>
               <p class="photo-desc">A round height-limit sign hangs from a white railing above dark concrete, its numeral crisp in the bright light.</p>
               <p class="photo-meta">Canon EOS 5D · 35mm · f/1.4 · 1/2500s · ISO 100</p>
-            </div>
-          </article>
-
-          <article class="photo-card reveal" data-camera="leica">
-            <button class="photo-open" type="button" aria-label="View The Gaze in full screen"
-                    data-title="The Gaze" data-category-label="Photography" data-medium=""
-                    data-desc="In a quiet boutique, a large monochrome portrait watches over a rail of pale clothes."
-                    data-exif="Camera::Leica M10|Lens::Summilux-M 1:1.4/50 ASPH.|Focal length::50mm|Shutter::1/750s|ISO::ISO 1600|Date::2021.08.06"
-                    data-src="images/photo-the-gaze.webp"
-                    data-alt="The Gaze — In a quiet boutique, a large monochrome portrait watches over a rail of pale clothes.">
-              <img src="images/photo-the-gaze.webp" alt="The Gaze — In a quiet boutique, a large monochrome portrait watches over a rail of pale clothes." width="1067" height="1600" loading="lazy" decoding="async">
-            </button>
-            <div class="photo-info">
-              <h3 class="photo-title">The Gaze</h3>
-              <p class="photo-desc">In a quiet boutique, a large monochrome portrait watches over a rail of pale clothes.</p>
-              <p class="photo-meta">Leica M10 · Summilux-M 1:1.4/50 ASPH. · 50mm · 1/750s · ISO 1600</p>
             </div>
           </article>
 
@@ -2333,7 +2273,105 @@
               <p class="photo-meta">Canon EOS 5D · EF24-70mm f/2.8L USM · 70mm · f/8 · 1/1000s · ISO 50</p>
             </div>
           </article>
+
+          <article class="photo-card reveal" data-camera="iphone">
+            <button class="photo-open" type="button" aria-label="View Water Street in full screen"
+                    data-title="Water Street" data-category-label="Photography · 물거리" data-medium=""
+                    data-desc="A narrow Venetian canal slips between weathered ochre facades, small boats moored along the green water."
+                    data-exif="Camera::iPhone 14 Pro Max|Lens::Dual wide camera 6.86mm f/1.78|Focal length::6.86mm (48mm equiv.)|Aperture::f/1.78|Shutter::1/1250s|ISO::ISO 80|Date::2023.02.02"
+                    data-src="images/photo-water-street.webp"
+                    data-alt="Water Street — A narrow Venetian canal slips between weathered ochre facades, small boats moored along the green water.">
+              <img src="images/photo-water-street.webp" alt="Water Street — A narrow Venetian canal slips between weathered ochre facades, small boats moored along the green water." width="1200" height="1600" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">Water Street</h3>
+              <p class="photo-desc">A narrow Venetian canal slips between weathered ochre facades, small boats moored along the green water.</p>
+              <p class="photo-meta">물거리 · iPhone 14 Pro Max · Dual wide camera 6.86mm f/1.78 · 48mm equiv. · f/1.78 · 1/1250s · ISO 80</p>
+            </div>
+          </article>
+
+          <article class="photo-card reveal" data-camera="iphone">
+            <button class="photo-open" type="button" aria-label="View From the Center in full screen"
+                    data-title="From the Center" data-category-label="Photography" data-medium=""
+                    data-desc="Standing at the centre of the tower&#x27;s base, golden ironwork spirals up into a clear blue sky."
+                    data-exif="Camera::iPhone 14 Pro Max|Lens::Triple camera 6.86mm f/1.78|Focal length::6.86mm (24mm equiv.)|Aperture::f/1.78|Shutter::1/2000s|ISO::ISO 80|Date::2023.01.21"
+                    data-src="images/photo-from-the-center.webp"
+                    data-alt="From the Center — Standing at the centre of the tower&#x27;s base, golden ironwork spirals up into a clear blue sky.">
+              <img src="images/photo-from-the-center.webp" alt="From the Center — Standing at the centre of the tower&#x27;s base, golden ironwork spirals up into a clear blue sky." width="1200" height="1600" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">From the Center</h3>
+              <p class="photo-desc">Standing at the centre of the tower&#x27;s base, golden ironwork spirals up into a clear blue sky.</p>
+              <p class="photo-meta">iPhone 14 Pro Max · Triple camera 6.86mm f/1.78 · 24mm equiv. · f/1.78 · 1/2000s · ISO 80</p>
+            </div>
+          </article>
+
+          <article class="photo-card reveal" data-camera="iphone">
+            <button class="photo-open" type="button" aria-label="View Louvre Ceiling in full screen"
+                    data-title="Louvre Ceiling" data-category-label="Photography · 루브르 박물관" data-medium=""
+                    data-desc="Looking straight up into a gilded museum ceiling, where frames and figures spiral toward a central painting."
+                    data-exif="Camera::iPhone 14 Pro Max|Lens::Triple camera 6.86mm f/1.78|Focal length::6.86mm (24mm equiv.)|Aperture::f/1.78|Shutter::1/30s|ISO::ISO 640|Date::2023.01.18"
+                    data-src="images/photo-louvre-ceiling.webp"
+                    data-alt="Louvre Ceiling — Looking straight up into a gilded museum ceiling, where frames and figures spiral toward a central painting.">
+              <img src="images/photo-louvre-ceiling.webp" alt="Louvre Ceiling — Looking straight up into a gilded museum ceiling, where frames and figures spiral toward a central painting." width="1200" height="1600" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">Louvre Ceiling</h3>
+              <p class="photo-desc">Looking straight up into a gilded museum ceiling, where frames and figures spiral toward a central painting.</p>
+              <p class="photo-meta">루브르 박물관 · iPhone 14 Pro Max · Triple camera 6.86mm f/1.78 · 24mm equiv. · f/1.78 · 1/30s · ISO 640</p>
+            </div>
+          </article>
+
+          <article class="photo-card reveal" data-camera="iphone">
+            <button class="photo-open" type="button" aria-label="View Lattice in full screen"
+                    data-title="Lattice" data-category-label="Photography · 복잡구조" data-medium=""
+                    data-desc="The iron web of the Eiffel Tower fills the frame: rivets, girders and crossing lines in black and white."
+                    data-exif="Camera::iPhone 14 Pro Max|Lens::Triple camera 6.86mm f/1.78|Focal length::6.86mm (24mm equiv.)|Aperture::f/1.78|Shutter::1/7500s|ISO::ISO 80|Date::2023.01.21"
+                    data-src="images/photo-lattice.webp"
+                    data-alt="Lattice — The iron web of the Eiffel Tower fills the frame: rivets, girders and crossing lines in black and white.">
+              <img src="images/photo-lattice.webp" alt="Lattice — The iron web of the Eiffel Tower fills the frame: rivets, girders and crossing lines in black and white." width="1200" height="1600" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">Lattice</h3>
+              <p class="photo-desc">The iron web of the Eiffel Tower fills the frame: rivets, girders and crossing lines in black and white.</p>
+              <p class="photo-meta">복잡구조 · iPhone 14 Pro Max · Triple camera 6.86mm f/1.78 · 24mm equiv. · f/1.78 · 1/7500s · ISO 80</p>
+            </div>
+          </article>
+
+          <article class="photo-card reveal" data-camera="iphone">
+            <button class="photo-open" type="button" aria-label="View Eiffel from Afar in full screen"
+                    data-title="Eiffel from Afar" data-category-label="Photography · 에펠 멀리" data-medium=""
+                    data-desc="The Eiffel Tower rises small and pale beyond a sea of Paris rooftops under low winter cloud."
+                    data-exif="Camera::iPhone 14 Pro Max|Lens::Triple camera 9mm f/2.8|Focal length::9mm (239mm equiv.)|Aperture::f/2.8|Shutter::1/700s|ISO::ISO 32|Date::2023.01.15"
+                    data-src="images/photo-eiffel-from-afar.webp"
+                    data-alt="Eiffel from Afar — The Eiffel Tower rises small and pale beyond a sea of Paris rooftops under low winter cloud.">
+              <img src="images/photo-eiffel-from-afar.webp" alt="Eiffel from Afar — The Eiffel Tower rises small and pale beyond a sea of Paris rooftops under low winter cloud." width="1600" height="1200" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">Eiffel from Afar</h3>
+              <p class="photo-desc">The Eiffel Tower rises small and pale beyond a sea of Paris rooftops under low winter cloud.</p>
+              <p class="photo-meta">에펠 멀리 · iPhone 14 Pro Max · Triple camera 9mm f/2.8 · 239mm equiv. · f/2.8 · 1/700s · ISO 32</p>
+            </div>
+          </article>
+
+          <article class="photo-card reveal" data-camera="iphone">
+            <button class="photo-open" type="button" aria-label="View Winter Avenue, Paris in full screen"
+                    data-title="Winter Avenue, Paris" data-category-label="Photography" data-medium=""
+                    data-desc="A wet Paris street at dusk narrows toward the lit Eiffel Tower, framed by bare plane trees and streetlamps."
+                    data-exif="Camera::iPhone 14 Pro Max|Lens::Triple camera 6.86mm f/1.78|Focal length::6.86mm (24mm equiv.)|Aperture::f/1.78|Shutter::1/30s|ISO::ISO 800|Date::2023.02.06"
+                    data-src="images/photo-winter-avenue.webp"
+                    data-alt="Winter Avenue, Paris — A wet Paris street at dusk narrows toward the lit Eiffel Tower, framed by bare plane trees and streetlamps.">
+              <img src="images/photo-winter-avenue.webp" alt="Winter Avenue, Paris — A wet Paris street at dusk narrows toward the lit Eiffel Tower, framed by bare plane trees and streetlamps." width="1200" height="1600" loading="lazy" decoding="async">
+            </button>
+            <div class="photo-info">
+              <h3 class="photo-title">Winter Avenue, Paris</h3>
+              <p class="photo-desc">A wet Paris street at dusk narrows toward the lit Eiffel Tower, framed by bare plane trees and streetlamps.</p>
+              <p class="photo-meta">iPhone 14 Pro Max · Triple camera 6.86mm f/1.78 · 24mm equiv. · f/1.78 · 1/30s · ISO 800</p>
+            </div>
+          </article>
         </div>
+
+        <nav class="pager" id="photoPager" aria-label="Photograph pages" hidden></nav>
 
         <div class="photo-footer reveal">
           <p>More photographs, posted day by day.</p>
@@ -2540,59 +2578,145 @@
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
-      /* Painting filters */
+      /* Pagination: 8 works per page (4 columns x 2 rows on wide screens) */
+      var PER_PAGE = 8;
+
+      function sectionTop(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        if (typeof el.scrollIntoView === 'function') {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo(0, el.offsetTop);
+        }
+      }
+
+      function buildPager(nav, pageCount, current, go, label) {
+        nav.innerHTML = '';
+        if (pageCount <= 1) {
+          nav.hidden = true;
+          return;
+        }
+        nav.hidden = false;
+
+        function addButton(text, page, ariaLabel, extraClass) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pager-btn' + (extraClass ? ' ' + extraClass : '');
+          btn.textContent = text;
+          btn.setAttribute('aria-label', ariaLabel);
+          if (page === current) btn.setAttribute('aria-current', 'page');
+          btn.addEventListener('click', function () {
+            if (btn.disabled) return;
+            go(page);
+          });
+          nav.appendChild(btn);
+          return btn;
+        }
+
+        var prev = addButton('\u2039', current - 1, 'Previous page', 'pager-arrow');
+        prev.disabled = current <= 1;
+        for (var i = 1; i <= pageCount; i += 1) {
+          addButton(String(i), i, label + ' page ' + i, i === current ? 'is-active' : '');
+        }
+        var next = addButton('\u203A', current + 1, 'Next page', 'pager-arrow');
+        next.disabled = current >= pageCount;
+      }
+
+      /* Painting filters + pagination */
       var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
       var artGrid = document.getElementById('artGrid');
       var artCards = Array.prototype.slice.call(artGrid.querySelectorAll('.art-card'));
+      var artPager = document.getElementById('artPager');
+      var artFilter = 'all';
+      var artPage = 1;
 
-      function applyFilter(filter) {
-        var shown = 0;
-        artCards.forEach(function (card) {
-          var match = filter === 'all' || card.getAttribute('data-category') === filter;
-          card.hidden = !match;
-          if (match) {
-            shown += 1;
-            card.classList.add('is-visible');
-          }
+      function renderArt() {
+        var matched = artCards.filter(function (card) {
+          return artFilter === 'all' || card.getAttribute('data-category') === artFilter;
         });
-        artGrid.classList.toggle('is-single', shown === 1);
-        artGrid.classList.toggle('is-pair', shown === 2);
+        var pageCount = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+        if (artPage > pageCount) artPage = pageCount;
+        if (artPage < 1) artPage = 1;
+        var start = (artPage - 1) * PER_PAGE;
+        var shown = matched.slice(start, start + PER_PAGE);
+
+        artCards.forEach(function (card) { card.hidden = true; });
+        shown.forEach(function (card) {
+          card.hidden = false;
+          card.classList.add('is-visible');
+        });
+        artGrid.classList.toggle('is-single', shown.length === 1);
+        artGrid.classList.toggle('is-pair', shown.length === 2);
+
         filterButtons.forEach(function (btn) {
-          var active = btn.getAttribute('data-filter') === filter;
+          var active = btn.getAttribute('data-filter') === artFilter;
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
+
+        buildPager(artPager, pageCount, artPage, function (page) {
+          artPage = page;
+          renderArt();
+          sectionTop('paintings');
+        }, 'Paintings');
       }
 
       filterButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          applyFilter(btn.getAttribute('data-filter'));
+          artFilter = btn.getAttribute('data-filter');
+          artPage = 1;
+          renderArt();
         });
       });
 
-      /* Photography filters (by actual camera in EXIF) */
+      /* Photography filters (by actual camera in EXIF) + pagination */
       var photoFilterButtons = Array.prototype.slice.call(document.querySelectorAll('.photo-filter-btn'));
       var photoGrid = document.getElementById('photoGrid');
       var photoCards = Array.prototype.slice.call(photoGrid.querySelectorAll('.photo-card'));
+      var photoPager = document.getElementById('photoPager');
+      var photoFilter = 'leica';
+      var photoPage = 1;
 
-      function applyPhotoFilter(filter) {
-        photoCards.forEach(function (card) {
-          var match = filter === 'all' || card.getAttribute('data-camera') === filter;
-          card.hidden = !match;
-          if (match) card.classList.add('is-visible');
+      function renderPhotos() {
+        var matched = photoCards.filter(function (card) {
+          return photoFilter === 'all' || card.getAttribute('data-camera') === photoFilter;
         });
+        var pageCount = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+        if (photoPage > pageCount) photoPage = pageCount;
+        if (photoPage < 1) photoPage = 1;
+        var start = (photoPage - 1) * PER_PAGE;
+        var shown = matched.slice(start, start + PER_PAGE);
+
+        photoCards.forEach(function (card) { card.hidden = true; });
+        shown.forEach(function (card) {
+          card.hidden = false;
+          card.classList.add('is-visible');
+        });
+
         photoFilterButtons.forEach(function (btn) {
-          var active = btn.getAttribute('data-photo-filter') === filter;
+          var active = btn.getAttribute('data-photo-filter') === photoFilter;
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
+
+        buildPager(photoPager, pageCount, photoPage, function (page) {
+          photoPage = page;
+          renderPhotos();
+          sectionTop('photography');
+        }, 'Photographs');
       }
 
       photoFilterButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          applyPhotoFilter(btn.getAttribute('data-photo-filter'));
+          photoFilter = btn.getAttribute('data-photo-filter');
+          photoPage = 1;
+          renderPhotos();
         });
       });
+
+      renderArt();
+      renderPhotos();
 
       /* Lightbox */
       function visibleCards(selector) {
